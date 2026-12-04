@@ -66,7 +66,7 @@ plt.xlabel("Primary Threats")
 plt.ylabel("Percent (%)")
 plt.show()
 
-
+#analyze low population of animals
 
 
 #Question 2
@@ -106,6 +106,8 @@ plt.ylabel("Mammals")
 plt.xlabel("Habitat Loss Percentage")
 plt.show()
 
+
+
 #Question 3
 #Is there an association between geographical region and primary threat factor? The Primary_Region and 
 #Primary_Threat will be the main potential elements analyzed to answer this question. We will need to filter
@@ -113,6 +115,3 @@ plt.show()
 #expected values and run a Chi-Square Test of Independence. For visualization, a grouped bar chart is going 
 #to be the best option, as it will show the both the regions and their associated threats, as well as the 
 #count of species on the y-axis.
-
-
-
