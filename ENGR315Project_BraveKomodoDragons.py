@@ -62,7 +62,7 @@ plt.xlabel("Primary Threats")
 plt.ylabel("Percent (%)")
 plt.show()
 
-
+#analyze low population of animals
 
 
 #Question 2
@@ -73,7 +73,7 @@ plt.show()
 #We can then run a One-Sample T-Test to compare our P-value to our alpha. For visualization, a box and whisker
 #plot may be the best option, as it'll show the spread of the data.
 
-
+#
 
 
 #Question 3
@@ -83,3 +83,5 @@ plt.show()
 #expected values and run a Chi-Square Test of Independence. For visualization, a grouped bar chart is going 
 #to be the best option, as it will show the both the regions and their associated threats, as well as the 
 #count of species on the y-axis.
+
+#
