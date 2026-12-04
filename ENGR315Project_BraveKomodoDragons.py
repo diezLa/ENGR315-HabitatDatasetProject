@@ -2,8 +2,12 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import 
+import scipy
+import scipy.stats as stats
+import seaborn as sns
 
+#import scipy.stats
+#you have to download the scipy library in order to use this library/some of my code. I downloaded it using pip install scipy in the terminal -Kacy
 
 #in order to set everything up, I followed the set-up guide for Forsyth's repo 
 #but changes it to this folder instead of the 315 one
@@ -62,7 +66,7 @@ plt.xlabel("Primary Threats")
 plt.ylabel("Percent (%)")
 plt.show()
 
-
+#analyze low population of animals
 
 
 #Question 2
@@ -73,6 +77,34 @@ plt.show()
 #We can then run a One-Sample T-Test to compare our P-value to our alpha. For visualization, a box and whisker
 #plot may be the best option, as it'll show the spread of the data.
 
+#first we will filter the data to only include mammals
+mammal_data = df[df["Class"] == "Mammal"]
+
+#we can use scipy.stats to find our sample mean, standard deviation, sample size, and test statistic
+
+sample_mean = np.mean(mammal_data["Habitat_Loss_Percentage"])
+sample_std = np.std(mammal_data["Habitat_Loss_Percentage"], ddof=1)
+t_statistic = (sample_mean - 50) / (sample_std / np.sqrt(len(mammal_data)))
+
+#cleaning the missing data in the Habitat_Loss_Percentage column
+mammal_clean_data = pd.to_numeric(
+    mammal_data["Habitat_Loss_Percentage"].astype(str).str.replace('%', '', regex=False), 
+    errors='coerce'
+    ).dropna()
+alpha = 0.05
+(t_statistic, p_value) = scipy.stats.ttest_1samp(mammal_clean_data, popmean=50, alternative='greater')
+print(f"t-statistic: {t_statistic}, p-value: {p_value}")
+
+if p_value < alpha:
+    print("Reject the null hypothesis. The estimated percentage of historical natural habitat loss for mammals is greater than or equal to 50%.")
+else:
+    print("Fail to reject null hypothesis. The estimated percentage of historical natural habitat loss for mammals is less than 50%.")
+sns.boxplot(data=mammal_clean_data, orient='h')
+plt.boxplot(mammal_clean_data, vert=False)
+plt.title("Box and Whisker Plot of Habitat Loss Percentage for Mammals")
+plt.ylabel("Mammals")
+plt.xlabel("Habitat Loss Percentage")
+plt.show()
 
 
 
