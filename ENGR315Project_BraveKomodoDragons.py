@@ -4,6 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import scipy
 import scipy.stats as stats
+import seaborn as sns
 
 #import scipy.stats
 #you have to download the scipy library in order to use this library/some of my code. I downloaded it using pip install scipy in the terminal -Kacy
@@ -98,11 +99,11 @@ if p_value < alpha:
     print("Reject the null hypothesis. The estimated percentage of historical natural habitat loss for mammals is greater than or equal to 50%.")
 else:
     print("Fail to reject null hypothesis. The estimated percentage of historical natural habitat loss for mammals is less than 50%.")
-
-plt.boxplot(mammal_clean_data)
+sns.boxplot(data=mammal_clean_data, orient='h')
+plt.boxplot(mammal_clean_data, vert=False)
 plt.title("Box and Whisker Plot of Habitat Loss Percentage for Mammals")
-plt.xlabel("Mammals")
-plt.ylabel("Habitat Loss Percentage")
+plt.ylabel("Mammals")
+plt.xlabel("Habitat Loss Percentage")
 plt.show()
 
 #Question 3
