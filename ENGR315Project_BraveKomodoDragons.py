@@ -99,6 +99,7 @@ if p_value < alpha:
 else:
     print("Fail to reject null hypothesis. The estimated percentage of historical natural habitat loss for mammals is less than 50%.")
 
+print("The average habitat loss percentage for mammals is", sample_mean)
 
 plt.boxplot(mammal_clean_data, vert=False)
 plt.title("Box and Whisker Plot of Habitat Loss Percentage for Mammals")
