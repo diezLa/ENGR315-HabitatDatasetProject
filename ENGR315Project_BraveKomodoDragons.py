@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-#import scipy.stats
+import 
 
 
 #in order to set everything up, I followed the set-up guide for Forsyth's repo 
@@ -83,3 +83,51 @@ plt.show()
 #expected values and run a Chi-Square Test of Independence. For visualization, a grouped bar chart is going 
 #to be the best option, as it will show the both the regions and their associated threats, as well as the 
 #count of species on the y-axis.
+
+#import matplotlib.pyplot as plt
+import pandas as pd
+from scipy.stats import chi2_contingency
+import seaborn as sns
+impro
+# 1. Load data and filter to the relevant variables (dropping missing values)
+df = pd.read_csv("Global_Endangered_Wildlife.csv")[
+    ["Primary_Region", "Primary_Threat"]
+].dropna()
+
+# 2. Create contingency table (observed frequencies)
+contingency_table = pd.crosstab(df["Primary_Region"], df["Primary_Threat"])
+
+# 3. Run Chi-Square Test of Independence
+chi2, p_val, dof, expected = chi2_contingency(contingency_table)
+expected_df = pd.DataFrame(
+    expected, index=contingency_table.index, columns=contingency_table.columns
+)
+
+print("Observed Counts:\n", contingency_table, "\n")
+print("Expected Counts:\n", expected_df.round(2), "\n")
+print(f"Chi-Square Statistic: {chi2:.4f}")
+print(f"Degrees of Freedom: {dof}")
+print(f"P-value: {p_val:.4e}")
+
+if p_val < 0.05:
+  print(
+      "Result: Significant association between Primary_Region and"
+      " Primary_Threat (p < 0.05)."
+  )
+else:
+  print(
+      "Result: No significant association between Primary_Region and"
+      " Primary_Threat (p >= 0.05)."
+  )
+
+# 4. Grouped bar chart of species counts by region and primary threat
+plt.figure(figsize=(12, 6))
+sns.countplot(data=df, x="Primary_Region", hue="Primary_Threat")
+
+plt.title("Species Count by Geographical Region and Primary Threat")
+plt.xlabel("Primary Region")
+plt.ylabel("Count of Species")
+plt.xticks(rotation=45, ha="right")
+plt.legend(title="Primary Threat", bbox_to_anchor=(1.02, 1), loc="upper left")
+plt.tight_layout()
+plt.show()
