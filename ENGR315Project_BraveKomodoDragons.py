@@ -6,6 +6,7 @@ import scipy
 import scipy.stats as stats
 import seaborn as sns
 
+pip 
 #import scipy.stats
 #you have to download the scipy library in order to use this library/some of my code. I downloaded it using pip install scipy in the terminal -Kacy
 
@@ -117,20 +118,17 @@ plt.show()
 #count of species on the y-axis.
 
 #import matplotlib.pyplot as plt
-import pandas as pd
-from scipy.stats import chi2_contingency
-import seaborn as sns
-impro
-# 1. Load data and filter to the relevant variables (dropping missing values)
+
+# Load data and filter to the relevant variables (dropping missing values)
 df = pd.read_csv("Global_Endangered_Wildlife.csv")[
     ["Primary_Region", "Primary_Threat"]
 ].dropna()
 
-# 2. Create contingency table (observed frequencies)
+# Create contingency table (observed frequencies)
 contingency_table = pd.crosstab(df["Primary_Region"], df["Primary_Threat"])
 
-# 3. Run Chi-Square Test of Independence
-chi2, p_val, dof, expected = chi2_contingency(contingency_table)
+# Run Chi-Square Test of Independence
+chi2, p_val, dof, expected = stats.chi2_contingency(contingency_table)
 expected_df = pd.DataFrame(
     expected, index=contingency_table.index, columns=contingency_table.columns
 )
@@ -152,7 +150,7 @@ else:
       " Primary_Threat (p >= 0.05)."
   )
 
-# 4. Grouped bar chart of species counts by region and primary threat
+# Grouped bar chart of species counts by region and primary threat
 plt.figure(figsize=(12, 6))
 sns.countplot(data=df, x="Primary_Region", hue="Primary_Threat")
 
