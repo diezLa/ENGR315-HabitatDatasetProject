@@ -101,11 +101,22 @@ else:
 
 print("The average habitat loss percentage for mammals is", sample_mean)
 
-plt.boxplot(mammal_clean_data, vert=False)
-plt.title("Box and Whisker Plot of Habitat Loss Percentage for Mammals")
-plt.ylabel("Mammals")
+
+plt.figure(figsize=(8, 6))
+plt.hist(mammal_clean_data, bins=20, edgecolor='black')
+plt.title("Distribution of Habitat Loss Percentage for Mammals")
+plt.ylabel("Frequency")
 plt.xlabel("Habitat Loss Percentage")
 plt.show()
+
+plt.figure(figsize=(8, 6))
+plt.boxplot(mammal_clean_data, vert=False)
+plt.title("Box and Whisker Plot of Habitat Loss Percentage for Mammals")
+plt.xlabel("Habitat Loss Percentage")
+plt.ylabel("Mammals")
+plt.show()
+
+
 
 
 
@@ -121,7 +132,7 @@ plt.show()
 import pandas as pd
 from scipy.stats import chi2_contingency
 import seaborn as sns
-impro
+
 # 1. Load data and filter to the relevant variables (dropping missing values)
 df = pd.read_csv("Global_Endangered_Wildlife.csv")[
     ["Primary_Region", "Primary_Threat"]
