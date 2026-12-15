@@ -118,9 +118,6 @@ plt.ylabel("Mammals")
 plt.show()
 
 
-
-
-
 #Question 3
 #Is there an association between geographical region and primary threat factor? The Primary_Region and 
 #Primary_Threat will be the main potential elements analyzed to answer this question. We will need to filter
