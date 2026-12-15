@@ -25,10 +25,10 @@ The Primary_Region and Primary_Threat were the variables analyzed to answer this
 
 Results:
 1) The percentage of threats that aren't poaching/overhunting, invasive species, or pollutions is 49.51%, or around 50%. This makes sense when you consider that different environments and human behaviors that contribute to primary threats increase animal endangerment over time.
-2) The estimated percentage of habitat loss for mammals is greater than 50%. This makes sense as habitat loss can result from other threats such as climate change, pollution, and invasive species.
-3) There is no association between geographical region and primary threat factor. Instead, each region faces a similar level of primary threats, with no primary threats dominating a region.
+2) We got a p-value less than alpha, which rejected our null hypothesis. There is enough evidence to suggest that the estimated percentage of habitat loss for mammals is greater than 50%. This makes sense as habitat loss can result from other threats such as climate change, pollution, and invasive species. Our actual percentage of habitat loss for mammals ended up being 55.59%. 
+3) We got a p-value greater than alpha, which failed to reject our null hypothesis. There is not enough evidence to suggest that there is an association between geographical region and primary threat factor. Instead, each region faces a similar level of primary threats, with no primary threats dominating a region.
 
-*All plots and code snippets are in the other .md file.
+*All plots and code snippets from the terminal are in the other .md file.
 
 Conclusions:
 Overall, our findings stress the importance how animal endangerment, and wildlife conservation as a whole, is an international issue. Thus, we hope that engineers, and individuals in general, use these findings to think about how their solutions and human behaviors can affect more than just their clients.
